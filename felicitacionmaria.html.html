@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Navidad, María! - Sorpresa de Pedro y Cheli</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#fdfaf3',
+                        forest: '#1b4332',
+                        'forest-light': '#2d6a4f',
+                        holly: '#bc4749',
+                        gold: '#d4af37',
+                        'gold-light': '#e9d282',
+                        ink: '#2c2623',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+                        cormorant: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Quicksand"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo cálido y elegante */
+        body {
+            background: radial-gradient(circle at top center, #fdfaf3 0%, #f3ecda 60%, #e9dec4 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Tarjeta principal con bordes redondeados, sombra suave y borde interior dorado/verde */
+        .christmas-card {
+            background: linear-gradient(155deg, #ffffff 0%, #fdfaf3 100%);
+            box-shadow: 0 22px 55px -18px rgba(27, 67, 50, 0.25), 0 0 0 1px rgba(212, 175, 55, 0.45);
+            position: relative;
+        }
+
+        .christmas-card::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            border-radius: 1.25rem;
+            pointer-events: none;
+        }
+
+        .christmas-card::after {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border: 1px dashed rgba(45, 106, 79, 0.22);
+            border-radius: 1rem;
+            pointer-events: none;
+        }
+
+        /* Transiciones suaves entre pantallas */
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px) scale(0.98);
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Mensaje cariñoso de confirmación */
+        .feedback-box {
+            animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: translateY(10px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Botones de opción interactivos */
+        .option-btn {
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            background-color: #ffffff;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #d4af37;
+            background-color: #fffbf0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px -6px rgba(212, 175, 55, 0.35);
+        }
+
+        .option-btn.selected {
+            border-color: #1b4332;
+            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+            color: #fdfaf3;
+            transform: scale(1.01);
+            box-shadow: 0 10px 20px -8px rgba(27, 67, 50, 0.45);
+        }
+
+        .option-btn.faded {
+            opacity: 0.55;
+            transform: scale(0.99);
+        }
+
+        /* Botón principal dorado/verde */
+        .btn-primary {
+            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+            color: #fdfaf3;
+            border: 1.5px solid #d4af37;
+            box-shadow: 0 10px 24px -8px rgba(27, 67, 50, 0.5);
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -8px rgba(27, 67, 50, 0.6), 0 0 0 2px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Copos de nieve y estrellas doradas en fondo */
+        .snowflake {
+            position: fixed;
+            top: -12px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(110vh) translateX(30px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Canvas de confeti */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="font-sans text-ink flex items-center justify-center p-4 sm:p-6">
+
+    <!-- Contenedor de nieve y estrellas doradas -->
+    <div id="ambient-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Canvas para el efecto de confeti en la pantalla final -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Tarjeta central navideña -->
+    <main class="christmas-card w-full max-w-xl rounded-3xl p-8 sm:p-12 z-10 text-center">
+        
+        <!-- Adorno superior SVG (Acebo y dorado) -->
+        <div class="flex justify-center mb-4">
+            <svg width="110" height="34" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M54 18C42 18 32 10 22 10C16 10 12 14 8 18C12 22 16 26 22 26C32 26 42 18 54 18Z" fill="#2d6a4f" fill-opacity="0.9"/>
+                <path d="M66 18C78 18 88 10 98 10C104 10 108 14 112 18C108 22 104 26 98 26C88 26 78 18 66 18Z" fill="#2d6a4f" fill-opacity="0.9"/>
+                <path d="M22 18C32 18 42 18 52 18" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M68 18C78 18 88 18 98 18" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="56" cy="15" r="4" fill="#bc4749"/>
+                <circle cx="64" cy="15" r="4" fill="#bc4749"/>
+                <circle cx="60" cy="21" r="4.5" fill="#a2383a"/>
+                <circle cx="55" cy="14" r="1" fill="#fdfaf3" fill-opacity="0.8"/>
+                <circle cx="63" cy="14" r="1" fill="#fdfaf3" fill-opacity="0.8"/>
+                <circle cx="59" cy="20" r="1" fill="#fdfaf3" fill-opacity="0.8"/>
+            </svg>
+        </div>
+
+        <!-- Barra de progreso (visible en las preguntas 1 a 4) -->
+        <div id="progress-wrapper" class="hidden mb-6 max-w-xs mx-auto">
+            <div class="flex justify-between items-center text-xs font-bold text-gold mb-1.5 tracking-wider uppercase">
+                <span id="progress-text">Pregunta 1 de 4</span>
+                <span id="progress-percent">25%</span>
+            </div>
+            <div class="w-full h-1.5 bg-gold/20 rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-forest via-forest-light to-gold rounded-full transition-all duration-500 ease-out" style="width: 25%"></div>
+            </div>
+        </div>
+
+        <!-- 1. PANTALLA DE BIENVENIDA -->
+        <section id="screen-welcome" class="screen active">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-gold font-bold mb-2">
+                Un detalle muy especial
+            </p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-forest leading-tight mb-4">
+                ¡Feliz Navidad, María!
+            </h1>
+            <div class="w-16 h-0.5 bg-gold/70 mx-auto mb-6 rounded-full"></div>
+            
+            <p class="text-base sm:text-lg text-ink/85 font-medium leading-relaxed mb-8 max-w-md mx-auto">
+                Pedro y su madre, Cheli, te han preparado una pequeña sorpresa interactiva para agradecerte todo tu cariño, tu paciencia y dedicación este año.
+            </p>
+
+            <button onclick="startSurprise()" class="btn-primary inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-base font-bold cursor-pointer">
+                <span>Empezar la sorpresa ✨</span>
+            </button>
+        </section>
+
+        <!-- 2. PREGUNTA 1 (de 4) -->
+        <section id="screen-q1" class="screen">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest leading-snug mb-6">
+                ¿Qué es lo que nunca falta en una clase online con Pedro?
+            </h2>
+            
+            <div class="space-y-3 mb-6 text-left">
+                <button onclick="selectAnswer(1, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">a)</span>
+                    <span>Su sonrisa y sus ganas de aprender</span>
+                </button>
+                <button onclick="selectAnswer(1, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">b)</span>
+                    <span>Tus palabras de ánimo cuando algo se complica</span>
+                </button>
+                <button onclick="selectAnswer(1, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">c)</span>
+                    <span>Un ambiente lleno de paciencia y cariño</span>
+                </button>
+                <button onclick="selectAnswer(1, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">d)</span>
+                    <span>¡Todas las anteriores!</span>
+                </button>
+            </div>
+
+            <div id="feedback-1" class="hidden feedback-box bg-forest/5 border border-gold/45 rounded-2xl p-5 mb-6 text-center">
+                <p class="text-sm sm:text-base text-forest font-semibold leading-relaxed">
+                    ¡Exacto! Y gran parte de esa magia es gracias a ti, María. Haces que cada clase sea especial.
+                </p>
+            </div>
+
+            <button id="next-1" onclick="goToScreen(2)" class="hidden btn-primary inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full text-sm sm:text-base font-bold cursor-pointer">
+                <span>Siguiente pregunta →</span>
+            </button>
+        </section>
+
+        <!-- 3. PREGUNTA 2 (de 4) -->
+        <section id="screen-q2" class="screen">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest leading-snug mb-6">
+                Cuando surge una duda o un pequeño detalle que mejorar, tú siempre...
+            </h2>
+            
+            <div class="space-y-3 mb-6 text-left">
+                <button onclick="selectAnswer(2, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">a)</span>
+                    <span>Estás pendiente al instante para ayudar</span>
+                </button>
+                <button onclick="selectAnswer(2, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">b)</span>
+                    <span>Encuentras la manera más clara y dulce de explicarlo</span>
+                </button>
+                <button onclick="selectAnswer(2, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">c)</span>
+                    <span>Das la tranquilidad de que todo saldrá bien</span>
+                </button>
+            </div>
+
+            <div id="feedback-2" class="hidden feedback-box bg-forest/5 border border-gold/45 rounded-2xl p-5 mb-6 text-center">
+                <p class="text-sm sm:text-base text-forest font-semibold leading-relaxed">
+                    Esa atención a cada detalle no tiene precio. Nos haces sentir acompañados en todo momento.
+                </p>
+            </div>
+
+            <button id="next-2" onclick="goToScreen(3)" class="hidden btn-primary inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full text-sm sm:text-base font-bold cursor-pointer">
+                <span>Siguiente pregunta →</span>
+            </button>
+        </section>
+
+        <!-- 4. PREGUNTA 3 (de 4) -->
+        <section id="screen-q3" class="screen">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest leading-snug mb-6">
+                ¿Cuál es tu superpoder como profesora?
+            </h2>
+            
+            <div class="space-y-3 mb-6 text-left">
+                <button onclick="selectAnswer(3, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">a)</span>
+                    <span>La paciencia infinita</span>
+                </button>
+                <button onclick="selectAnswer(3, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">b)</span>
+                    <span>Hacer que aprender desde casa sea divertido</span>
+                </button>
+                <button onclick="selectAnswer(3, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">c)</span>
+                    <span>Preocuparte de corazón por cada alumno</span>
+                </button>
+            </div>
+
+            <div id="feedback-3" class="hidden feedback-box bg-forest/5 border border-gold/45 rounded-2xl p-5 mb-6 text-center">
+                <p class="text-sm sm:text-base text-forest font-semibold leading-relaxed">
+                    ¡Tienes todos esos superpoderes! Pedro tiene muchísima suerte de tenerte como guía.
+                </p>
+            </div>
+
+            <button id="next-3" onclick="goToScreen(4)" class="hidden btn-primary inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full text-sm sm:text-base font-bold cursor-pointer">
+                <span>Siguiente pregunta →</span>
+            </button>
+        </section>
+
+        <!-- 5. PREGUNTA 4 (de 4) -->
+        <section id="screen-q4" class="screen">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest leading-snug mb-6">
+                ¿Qué te deseamos Cheli y Pedro para estas fiestas?
+            </h2>
+            
+            <div class="space-y-3 mb-6 text-left">
+                <button onclick="selectAnswer(4, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">a)</span>
+                    <span>Mucha salud, paz y momentos felices</span>
+                </button>
+                <button onclick="selectAnswer(4, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">b)</span>
+                    <span>Días llenos de ilusión con tus seres queridos</span>
+                </button>
+                <button onclick="selectAnswer(4, this)" class="option-btn w-full p-4 rounded-2xl flex items-center gap-3 cursor-pointer font-semibold text-sm sm:text-base">
+                    <span class="text-gold font-bold">c)</span>
+                    <span>Que la vida te devuelva todo lo bonito que das</span>
+                </button>
+            </div>
+
+            <div id="feedback-4" class="hidden feedback-box bg-forest/5 border border-gold/45 rounded-2xl p-5 mb-6 text-center">
+                <p class="text-sm sm:text-base text-forest font-semibold leading-relaxed">
+                    ¡Te deseamos eso y mucho más! Y ahora, abre tu regalo final...
+                </p>
+            </div>
+
+            <button id="next-4" onclick="goToFinal()" class="hidden btn-primary inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full text-sm sm:text-base font-bold cursor-pointer">
+                <span>Ver mi mensaje final 🎁</span>
+            </button>
+        </section>
+
+        <!-- 6. PANTALLA FINAL DE AGRADECIMIENTO -->
+        <section id="screen-final" class="screen">
+            <div class="text-gold text-3xl mb-2 tracking-widest" aria-hidden="true">★</div>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-holly leading-tight mb-4">
+                ¡Gracias por tanto, María!
+            </h1>
+            <div class="w-20 h-0.5 bg-gold/80 mx-auto mb-6 rounded-full"></div>
+
+            <p class="text-base sm:text-lg text-ink/85 font-medium leading-relaxed mb-7 max-w-md mx-auto">
+                Gracias de todo corazón por preocuparte tanto por Pedro, por estar siempre pendiente de cada detalle y por guiarle con tanta paciencia, luz y cariño. Eres una maestra maravillosa.
+            </p>
+
+            <div class="bg-forest/5 border border-gold/45 rounded-2xl py-4 px-6 mb-8">
+                <p class="font-cormorant italic text-forest text-xl sm:text-2xl leading-relaxed">
+                    Con todo nuestro cariño y gratitud,<br>
+                    <span class="font-semibold not-italic text-ink text-lg sm:text-xl block mt-1">
+                        Pedro y su madre, Cheli · Navidad 2026
+                    </span>
+                </p>
+            </div>
+
+            <button onclick="restartSurprise()" class="text-xs sm:text-sm font-bold text-forest-light hover:text-holly underline underline-offset-4 transition-colors cursor-pointer">
+                Volver a empezar
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        // --- 1. ANIMACIONES DE FONDO (COPOS DE NIEVE Y ESTRELLAS DORADAS) ---
+        function createAmbientEffects() {
+            const container = document.getElementById('ambient-container');
+            container.innerHTML = '';
+
+            const items = [
+                { char: '❄', color: 'rgba(255, 255, 255, 0.85)', sizeMin: 12, sizeMax: 22 },
+                { char: '❅', color: 'rgba(27, 67, 50, 0.14)', sizeMin: 10, sizeMax: 18 },
+                { char: '✦', color: 'rgba(212, 175, 55, 0.65)', sizeMin: 10, sizeMax: 16 },
+                { char: '•', color: 'rgba(212, 175, 55, 0.45)', sizeMin: 8, sizeMax: 14 }
+            ];
+
+            for (let i = 0; i < 36; i++) {
+                const pick = items[Math.floor(Math.random() * items.length)];
+                const el = document.createElement('span');
+                el.className = 'snowflake';
+                el.textContent = pick.char;
+                el.style.color = pick.color;
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * (pick.sizeMax - pick.sizeMin) + pick.sizeMin) + 'px';
+                el.style.animationDuration = (Math.random() * 9 + 9) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // --- 2. NAVEGACIÓN ENTRE PANTALLAS ---
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(screenId);
+            if (target) {
+                target.classList.add('active');
+            }
+        }
+
+        function updateProgress(step) {
+            const wrapper = document.getElementById('progress-wrapper');
+            const bar = document.getElementById('progress-bar');
+            const text = document.getElementById('progress-text');
+            const percent = document.getElementById('progress-percent');
+
+            if (step >= 1 && step <= 4) {
+                wrapper.classList.remove('hidden');
+                const pct = step * 25;
+                bar.style.width = pct + '%';
+                text.textContent = `Pregunta ${step} de 4`;
+                percent.textContent = `${pct}%`;
+            } else {
+                wrapper.classList.add('hidden');
+            }
+        }
+
+        function startSurprise() {
+            goToScreen(1);
+        }
+
+        function goToScreen(num) {
+            updateProgress(num);
+            showScreen(`screen-q${num}`);
+        }
+
+        function selectAnswer(questionNum, clickedBtn) {
+            const screen = document.getElementById(`screen-q${questionNum}`);
+            const buttons = screen.querySelectorAll('.option-btn');
+
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn === clickedBtn) {
+                    btn.classList.add('selected');
+                    const letter = btn.querySelector('.text-gold');
+                    if (letter) letter.classList.replace('text-gold', 'text-gold-light');
+                } else {
+                    btn.classList.add('faded');
+                }
+            });
+
+            const feedback = document.getElementById(`feedback-${questionNum}`);
+            const nextBtn = document.getElementById(`next-${questionNum}`);
+            feedback.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+        }
+
+        function goToFinal() {
+            updateProgress(0);
+            showScreen('screen-final');
+            launchConfetti();
+        }
+
+        function restartSurprise() {
+            for (let i = 1; i <= 4; i++) {
+                const screen = document.getElementById(`screen-q${i}`);
+                screen.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.disabled = false;
+                    btn.classList.remove('selected', 'faded');
+                    const letter = btn.querySelector('.text-gold-light');
+                    if (letter) letter.classList.replace('text-gold-light', 'text-gold');
+                });
+                document.getElementById(`feedback-${i}`).classList.add('hidden');
+                document.getElementById(`next-${i}`).classList.add('hidden');
+            }
+            updateProgress(0);
+            showScreen('screen-welcome');
+        }
+
+        // --- 3. EFECTO DE CONFETI FESTIVO (DORADO, VERDE, ROJO Y BLANCO) ---
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const ctx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiAnimationId = null;
+
+        function resizeCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function launchConfetti() {
+            resizeCanvas();
+            const colors = ['#d4af37', '#e9d282', '#1b4332', '#2d6a4f', '#bc4749', '#ffffff'];
+            confettiParticles = [];
+
+            for (let i = 0; i < 160; i++) {
+                confettiParticles.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+                    w: Math.random() * 9 + 5,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: Math.random() * 3 - 1.5,
+                    vy: Math.random() * 3.5 + 2,
+                    angle: Math.random() * 360,
+                    spin: Math.random() * 8 - 4,
+                    opacity: 1
+                });
+            }
+
+            if (confettiAnimationId) cancelAnimationFrame(confettiAnimationId);
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            let activeParticles = 0;
+
+            confettiParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.angle += p.spin;
+
+                if (p.y > confettiCanvas.height * 0.85) {
+                    p.opacity -= 0.015;
+                }
+
+                if (p.opacity > 0 && p.y < confettiCanvas.height + 20) {
+                    activeParticles++;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.opacity);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.angle * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                }
+            });
+
+            if (activeParticles > 0) {
+                confettiAnimationId = requestAnimationFrame(animateConfetti);
+            } else {
+                ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            createAmbientEffects();
+        };
+    </script>
+</body>
+</html>
